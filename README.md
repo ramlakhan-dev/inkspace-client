@@ -1,59 +1,15 @@
-# InkspaceClient
+# InkSpace Client
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.15.
+Welcome to the frontend repository of **InkSpace**, a sleek, modern blogging platform. Built with **Angular**, this application delivers a highly responsive, single-page application (SPA) reading and writing experience.
 
-## Development server
+## Key Features
+* **Dynamic Article Feed:** Clean masonry/grid layouts for browsing articles with lazy loading image optimizations.
+* **Distraction-Free Markdown Editor:** Rich editing view allowing creators to write, preview, and format tech articles cleanly.
+* **Secure Route Guards:** Custom Angular `AuthGuard` policies ensuring drafting and account settings are restricted to authenticated users.
+* **Seamless Authentication Interceptor:** Automated HTTP interceptor to append JWT Bearer tokens securely to API requests.
+* **Tailwind Utility Architecture:** Scalable UI components.
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Tech Stack
+* **Framework:** Angular (v17+)
+* **Styling:** Tailwind CSS
+* **Build System:** Angular CLI

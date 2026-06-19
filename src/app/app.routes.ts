@@ -26,6 +26,14 @@ export const routes: Routes = [
     },
 
     {
+        path: 'verify-email',
+        loadComponent: () => 
+            import('./pages/verify-email/verify-email')
+                .then(c => c.VerifyEmail)
+        
+    },
+
+    {
         path: 'forgot-password',
         loadComponent: () => 
             import('./pages/forgot-password/forgot-password')

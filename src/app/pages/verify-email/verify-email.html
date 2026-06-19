@@ -1,0 +1,49 @@
+<div class="h-full flex items-center justify-center">
+
+    <div class="border border-gray-200 shadow-md rounded-lg px-16 py-10">
+        @if(loading()) {
+            <div class="text-center">
+                <h2 class="text-xl font-semibold">Verifying your email...</h2>
+            </div>
+        }
+
+        @if(success()) {
+            <div class="text-center">
+                <div class="text-green-600 text-5xl mb-4">
+                    ✓
+                </div>
+
+                <h2 class="text-2xl font-bold">
+                    Email verified
+                </h2>
+                
+                <p class="text-gray-400 my-6">
+                    Your account has been verified successfully.
+                </p>
+
+                <a 
+                    routerLink="/signin"
+                    class="border rounded border-gray-700 text-gray-700 px-6 py-2"
+                >
+                    Sign in
+                </a>
+            </div>
+        }
+
+        @if(errorMessage()) {
+            <div class="text-center">
+                <div class="text-red-600 text-5xl mb-4">
+                    ✕
+                </div>
+
+                <h2 class="text-2xl font-bold">
+                    Verification failed
+                </h2>
+
+                <p class="text-red-500 mt-3">
+                    {{ errorMessage() }}
+                </p>
+            </div>
+        }
+    </div>
+</div>

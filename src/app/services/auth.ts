@@ -6,6 +6,8 @@ import { Observable } from 'rxjs';
 import { ApiResponse } from '../models/api-response';
 import { UserResponse } from '../models/user-response';
 import { SignInRequest } from '../models/signin-request';
+import { ForgotPasswordRequest } from '../models/forgot-password-request';
+import { ResetPasswordRequest } from '../models/reset-password-request';
 
 @Injectable({
   providedIn: 'root',
@@ -66,5 +68,17 @@ export class AuthService {
                 withCredentials: true
             }
         );
+    }
+
+    forgotPassword(forgotPasswordRequest: ForgotPasswordRequest): Observable<ApiResponse<void>> {
+        return this.http.post<ApiResponse<void>>(
+            `${this.apiUrl}/forgot-password`, forgotPasswordRequest
+        );
+    } 
+
+    resetPassword(token: string, resetPasswordRequest: ResetPasswordRequest): Observable<ApiResponse<void>> {
+        return this.http.post<ApiResponse<void>>(
+            `${this.apiUrl}/reset-password?token=${token}`, resetPasswordRequest
+        )
     }
 }

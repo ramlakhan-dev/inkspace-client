@@ -43,6 +43,14 @@ export const routes: Routes = [
     },
 
     {
+        path: 'reset-password',
+        loadComponent: () => 
+            import('./pages/reset-password/reset-password')
+                .then(c => c.ResetPassword)
+        
+    },
+    
+    {
         path: 'dashboard',
         canActivate: [authGuard],
         loadComponent: () => 

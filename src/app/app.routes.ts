@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth-guard';
+import { guestGuard } from './core/guards/guest-guard';
 
 export const routes: Routes = [
     {
         path: '',
+        canActivate: [guestGuard],
         loadComponent: () => 
             import('./pages/home/home')
                 .then(c => c.Home)
@@ -12,6 +14,7 @@ export const routes: Routes = [
 
     {
         path: 'signup',
+        canActivate: [guestGuard],
         loadComponent: () => 
             import('./pages/signup/signup')
                 .then(c => c.Signup)
@@ -20,6 +23,7 @@ export const routes: Routes = [
 
     {
         path: 'signin',
+        canActivate: [guestGuard],
         loadComponent: () => 
             import('./pages/signin/signin')
                 .then(c => c.Signin)
@@ -28,6 +32,7 @@ export const routes: Routes = [
 
     {
         path: 'verify-email',
+        canActivate: [guestGuard],
         loadComponent: () => 
             import('./pages/verify-email/verify-email')
                 .then(c => c.VerifyEmail)
@@ -36,6 +41,7 @@ export const routes: Routes = [
 
     {
         path: 'forgot-password',
+        canActivate: [guestGuard],
         loadComponent: () => 
             import('./pages/forgot-password/forgot-password')
                 .then(c => c.ForgotPassword)
@@ -44,12 +50,13 @@ export const routes: Routes = [
 
     {
         path: 'reset-password',
+        canActivate: [guestGuard],
         loadComponent: () => 
             import('./pages/reset-password/reset-password')
                 .then(c => c.ResetPassword)
         
     },
-    
+
     {
         path: 'dashboard',
         canActivate: [authGuard],

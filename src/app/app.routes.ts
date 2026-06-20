@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
     {
@@ -38,6 +39,15 @@ export const routes: Routes = [
         loadComponent: () => 
             import('./pages/forgot-password/forgot-password')
                 .then(c => c.ForgotPassword)
+        
+    },
+
+    {
+        path: 'dashboard',
+        canActivate: [authGuard],
+        loadComponent: () => 
+            import('./pages/dashboard/dashboard')
+                .then(c => c.Dashboard)
         
     }
 ];
